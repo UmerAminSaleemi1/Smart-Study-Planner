@@ -4,10 +4,12 @@ import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
 import LoginPage from './pages/Login/loginPage'
+import SignUp_Page from './pages/SignUp/SignUp'
+
 
 function App() {
 
-  return <LoginPage />
+  return <SignUp_Page/>
 
 }
 
