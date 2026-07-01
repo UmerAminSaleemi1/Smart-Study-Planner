@@ -1,8 +1,9 @@
 import { useState } from "react";
+import { Link } from 'react-router-dom';
 
 
 function LoginPage() {
-  // Fixed state case bug & initialized text values
+ 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -20,7 +21,7 @@ function LoginPage() {
   return (
     <div className="w-screen h-screen bg-slate-100 flex items-center justify-center p-6">
       
-      {/* 1. MAIN SPLIT PANEL CONTAINER (Floating Rectangle Card) */}
+      {/* floating rectangle */}
       <div className="w-full max-w-5xl h-150 bg-white rounded-3xl shadow-2xl border border-violet-900 overflow-hidden flex">
         
         {/* LEFT SIDE PANE: Balanced visual branding block */}
@@ -97,7 +98,7 @@ function LoginPage() {
               </div>
             </div>
 
-            {/* Remember & Forgot Password Link row */}
+           
             <div className="flex items-center justify-between text-xs pt-1">
               <label className="flex items-center gap-2 text-slate-600 cursor-pointer select-none">
                 <input 
@@ -111,13 +112,13 @@ function LoginPage() {
               </a>
             </div>
 
-            {/* Primary Action Button */}
+            {/*Action Button */}
             <button className="w-full h-11 bg-violet-600 hover:bg-violet-700 text-white font-semibold rounded-xl shadow-md transition-colors flex items-center justify-center text-sm mt-2">
               Login
             </button>
           </form>
 
-          {/* Section Divider Block */}
+          
           <div className="flex items-center w-full max-w-sm mx-auto">
             <div className="grow border-t border-slate-200"></div>
             <span className="shrink mx-4 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
@@ -137,12 +138,12 @@ function LoginPage() {
           </div>
 
           {/* Bottom Redirect Link Footer */}
-          <div className="text-center text-sm text-slate-500">
-            Don't have an account?{' '}
-            <a href="#register" className="text-violet-600 font-bold hover:underline inline-block ml-1">
-              Register
-            </a>
-          </div>
+              <div className="text-center text-sm text-slate-500">
+                    Don't have an account?{' '}
+                    <Link to="/signup" className="text-violet-600 font-bold hover:underline inline-block ml-1">
+                      Register
+                </Link>
+            </div>
 
         </div>
       </div>

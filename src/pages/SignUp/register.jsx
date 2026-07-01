@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { Link } from 'react-router-dom';
 
 function RegisterPage() {
 
@@ -194,11 +194,11 @@ function RegisterPage() {
 
         {/* Bottom Redirect Link Footer */}
         <div className="text-center text-sm text-slate-500">
-          Already have an account?{' '}
-          <a href="#register" className="text-violet-600 font-bold hover:underline inline-block ml-1">
-            Login 
-          </a>
-        </div>
+            Already have an account?{' '}
+            <Link to="/login" className="text-violet-600 font-bold hover:underline inline-block ml-1">
+              Log In
+            </Link>
+          </div>
 
       </div>
     </div>
