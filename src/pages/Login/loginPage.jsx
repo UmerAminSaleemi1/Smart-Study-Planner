@@ -1,21 +1,28 @@
 import { useState } from "react";
 import { Link } from 'react-router-dom';
+import { loginUser } from '../../api';
 
 
 function LoginPage() {
- 
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handlelogin = (e) =>{
+  const handlelogin = async (e) =>{
     e.preventDefault();
 
     if(!email || !password){
         alert("Email address or password is incorrect")
+        return;
     }
 
-    alert(`Attempting login with: ${email}`);
+    try {
+      const data = await loginUser(email, password);
+      alert(`Welcome back, ${data.name}!`);
+    } catch (err) {
+      alert(err.message);
+    }
   }
 
   return (

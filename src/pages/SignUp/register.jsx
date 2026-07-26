@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from 'react-router-dom';
+import { registerUser } from '../../api';
 
 function RegisterPage() {
 
@@ -9,14 +10,21 @@ function RegisterPage() {
   const [confirmEmail, setConfirmEmail]=useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword]=useState("");
-  
-  const handleregister =(e) =>{
+
+  const handleregister = async (e) =>{
     e.preventDefault();
-    alert("Registeration Successfull")
-    alert(`Name: ${name}`);
-    alert(`Date of Birth: ${dateofbirth}`);
-    alert(`Email: ${email}`);
-    
+
+    if(!name || !email || !password){
+      alert("Please fill all required fields");
+      return;
+    }
+
+    try {
+      await registerUser(name, email, password);
+      alert("Registration successful");
+    } catch (err) {
+      alert(err.message);
+    }
   }
   
 
@@ -65,7 +73,7 @@ function RegisterPage() {
          
         <p className="text-sm text-slate-950 font-bold justify-start">Fill all fields with <span className="text-red-600 font-bold"> *</span> mark</p>
         </div>
-
+ 
         {/* Core Input Form Block */}
         <form onSubmit={handleregister} className="space-y-5 max-w-sm w-full mx-auto">
           

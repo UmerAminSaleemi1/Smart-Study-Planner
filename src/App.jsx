@@ -11,15 +11,15 @@ import RegisterPage from './pages/SignUp/register'
 
 function App() {
 
-  <BrowserRouter>
-    <Routes>
-      <Route path='/' element={<LoginPage/>} />
-      <Route path='/login' element={<LoginPage/>} />
-      <Route path='/signup' element={<RegisterPage/>} />
-
-    </Routes>
-  </BrowserRouter>
-  return <RegisterPage/>
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path='/' element={<LoginPage/>} />
+        <Route path='/login' element={<LoginPage/>} />
+        <Route path='/signup' element={<RegisterPage/>} />
+      </Routes>
+    </BrowserRouter>
+  )
 
 }
 
